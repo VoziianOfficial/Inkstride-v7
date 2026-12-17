@@ -1,12 +1,22 @@
 const c=window.siteConfig, page=document.body.dataset.page, home=page==='index'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const href=url=>esc(home?url.replace(c.home+'#','#'):url)
+const siteUrl=url=>url.startsWith('#')?(home?url:c.home+url):(home&&url.startsWith(c.home+'#')?url.slice(c.home.length):url)
+const href=url=>esc(siteUrl(url))
+const navEntries=Object.entries(c.links),legalEntries=Object.entries(c.legal)
+const contactLink=navEntries.find(([,url])=>url.split('#')[1]==='contact')?.[1]||navEntries.at(-1)?.[1]||c.home+'#contact'
+const [privacyLabel,privacyUrl]=legalEntries[0], [cookieLabel,cookieUrl]=legalEntries[2]
+const contactEmail=c.email.trim()
+function contactUrl(params={}){
+ const url=new URL(siteUrl(contactLink),document.baseURI)
+ Object.entries(params).forEach(([key,value])=>url.searchParams.set(key,value))
+ return url.href
+}
 const links=obj=>Object.entries(obj).map(([k,v])=>`<a href="${href(v)}">${esc(k)}</a>`).join('')
 const logo=`<a class="brand" href="${esc(c.home)}"><img width="40" height="40" src="${esc(c.logo)}" alt="">${esc(c.name)}</a>`
-const email=`<a class="email" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`
+const email=`<a class="email" href="mailto:${esc(contactEmail)}">${esc(contactEmail)}</a>`
 const arrow='<svg class="arrow" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12H27M16 3Q19 10 28 12Q19 14 16 21"/></svg>'
-const btn=(label,url=c.links.Contact,extra='')=>`<a class="btn" href="${href(url)}" ${extra}>${label}${arrow}</a>`
+const btn=(label,url=contactLink,extra='')=>`<a class="btn" href="${href(url)}" ${extra}>${label}${arrow}</a>`
 const burst='<i class="burst"></i>'
 const ads='<svg class="ads" viewBox="0 0 100 90" aria-hidden="true"><path d="M18 72L50 17" stroke="#fbbc04" stroke-width="31" stroke-linecap="round"/><path d="M50 17L82 72" stroke="#4285f4" stroke-width="31" stroke-linecap="round"/><circle cx="18" cy="72" r="15.5" fill="#34a853"/></svg>'
 const meta='<svg class="meta" viewBox="0 0 112 78" aria-hidden="true"><path d="M56 39C33 2 22 3 12 38S28 86 55 39 96 10 101 40 85 84 56 39Z" fill="none" stroke="#126bff" stroke-width="13"/></svg>'
@@ -35,12 +45,12 @@ const plans=c.pricing.main
 const labels=c.form.labels
 const contact=`<section id="contact"><div class="letter"><h2>${esc(c.contactTitle)}</h2><p>${esc(c.contactText)}</p><div class="post">${printIcon("mail")}${email}</div></div>
 <form action="${esc(c.form.endpoint)}" method="post" novalidate><h3 class="full">${esc(labels.title)}${printIcon("docs")}</h3>
-<label>${esc(labels.name)}<input name="name" autocomplete="name" placeholder="Full name" required maxlength="100"></label>
-<label>${esc(labels.email)}<input type="email" name="email" autocomplete="email" placeholder="you@company.com" maxlength="254" required></label>
-<label class="choice full">${esc(labels.topic)}<select required name="topic"><option value="">${esc(labels.select)}</option>${c.form.topics.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>
-<label class="full">${esc(labels.message)}<textarea name="message" rows="2" placeholder="Your goals, budget and timing" required maxlength="3000"></textarea></label>
+<label>${esc(labels.name)}<input name="name" autocomplete="name" placeholder="${esc(c.form.placeholders.name)}" required maxlength="100"></label>
+<label>${esc(labels.email)}<input type="email" name="email" autocomplete="email" placeholder="${esc(c.form.placeholders.email)}" maxlength="254" required></label>
+<label class="choice full">${esc(labels.topic)}<select required name="topic"><option value="">${esc(labels.select)}</option>${c.form.topics.map(t=>`<option value="${esc(t.trim())}">${esc(t.trim())}</option>`).join('')}</select></label>
+<label class="full">${esc(labels.message)}<textarea name="message" rows="2" placeholder="${esc(c.form.placeholders.message)}" required maxlength="3000"></textarea></label>
 <input hidden tabindex="-1" name="website" autocomplete="off">
-<div class="full submit"><label><input type="checkbox" name="privacy" value="yes" required><span>${esc(labels.privacy)} <a href="${esc(c.legal['Privacy Policy'])}" target="_blank">Privacy Policy</a>.</span></label>
+<div class="full submit"><label><input type="checkbox" name="privacy" value="yes" required><span>${esc(labels.privacy)} <a href="${esc(privacyUrl)}" target="_blank" rel="noopener">${esc(privacyLabel)}</a>.</span></label>
 <button class="btn">${esc(c.form.button)}${arrow}</button></div><output class="full" aria-live="polite"></output></form></section>`
 function mainPage(){return `
 ${frontPage()}
@@ -62,7 +72,7 @@ function servicePage(i){
  const subjects=['Shopping parcels and a Google emblem','Film projector with a YouTube badge','Analytics bars carved in wood','Search listings under a magnifier','Shooting a short film in the studio','A Google Analytics printout with a pencil and coffee']
  const stamps=['Search desk','Social desk','Data desk']
  const snippets=[['Search terms','Product feeds','Bid review'],['Storyboards','Vertical edits','Hook tests'],['Event design','Tag checks','Reporting']]
- return `<section class="cover"><div><h1>${esc(services[i])}</h1><p>${lead}</p>${btn('Request a plan',c.links.Contact.replace('#','?topic='+i+'#'))}</div><div class="coverPhoto">${photo('story'+i,subjects[i],true)}${seal(key,stamps[i].toUpperCase())}</div></section>${ticker}
+ return `<section class="cover"><div><h1>${esc(services[i])}</h1><p>${lead}</p>${btn('Request a plan',contactUrl({topic:i}))}</div><div class="coverPhoto">${photo('story'+i,subjects[i],true)}${seal(key,stamps[i].toUpperCase())}</div></section>${ticker}
  <section id="story" class="spread"><div class="prints">${photo('story'+(i+3),subjects[i+3])}${photo('work'+(i+3),workAlt[i+3])}${postage(['search','video','docs'][i],stamps[i])}</div><div><h2>${title}</h2><p>${body}</p><div class="topics">${snippets[i].map((t,j)=>`<span>${printIcon([['lens','shop','ads'],['docs','video','meta'],['drive','search','analytics']][i][j])}${t}</span>`).join('')}</div></div></section>
  <section id="work" class="deliver"><h2>What we <em>do</em></h2><div class="plans">${items.map((line,j)=>{const [k,v]=line.split('|');return `<article><img decoding="async" src="images/tint${3*i+j}.webp" alt="" loading="lazy"><h3>${k}</h3><p>${v}</p></article>`}).join('')}</div></section>
  ${report(i)}${pricing(i)}${faq([question,...common])}${bridge()}<section id="more" class="next"><h2>More <em>services</em></h2><div>${services.map((k,j)=>j===i?'':`<a href="${esc(c.services[k])}">${printIcon(['ads','meta','analytics'][j])}<div><h3>${esc(k)}</h3><p>${serviceInfo[j][0]}</p></div>${arrow}</a>`).join('')}</div></section>`
@@ -71,7 +81,7 @@ const legalTitle=Object.keys(c.legal)[['privacy','terms','cookies'].indexOf(page
 const idx=['google-ads','meta-ads','analytics'].indexOf(page)
 document.title=(home?'':(legalTitle||services[idx])+' | ')+c.title
 $('link[rel=icon]').href=c.logo
-const navLinks=idx>=0?{...c.links,Pricing:'#pricing'}:c.links
+const navLinks=c.links
 document.body.id='top'
 document.body.innerHTML=`
 <header>${logo}<nav>${links(Object.fromEntries(Object.entries(navLinks).slice(0,-1)))}</nav>${btn('Let’s talk')}<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
@@ -79,7 +89,7 @@ document.body.innerHTML=`
 <main>${home?mainPage():legalTitle?policy():servicePage(idx)}</main>
 <footer><div>${logo}<p>${esc(c.footer)}</p>${email}<p>${esc(c.address)}</p></div><nav><h3>Studio</h3>${links(navLinks)}</nav><nav><h3>Services</h3>${links(c.services)}</nav><nav><h3>Legal</h3>${links(c.legal)}</nav><a href="#top" class="backTop" aria-label="Back to top">${seal('ads','BACK TO TOP')}</a>
 <small>© ${new Date().getFullYear()} ${esc(c.company)}. ${esc(c.disclaimer)}<br>Icon by <a href="https://www.flaticon.com/free-icon/responsive_1055687">Freepik</a> on Flaticon.</small></footer>
-<aside hidden><a href="${esc(c.legal['Cookie Policy'])}">Cookie policy</a><button>Got it</button></aside>${pageLoader()}`
+<aside hidden><a href="${esc(cookieUrl)}">${esc(cookieLabel)}</a><button>Got it</button></aside>${pageLoader()}`
 if(legalTitle)followChapter()
 const menu=$('#menu'),burger=$('.burger')
 burger.onclick=()=>{menu.showModal();menu.scrollTop=0;burger.setAttribute('aria-expanded','true')}
@@ -197,37 +207,41 @@ if(home){
  form.oninput=e=>{e.target.removeAttribute('aria-invalid');if(!send.disabled)out.textContent=''}
  const params=new URLSearchParams(location.search)
  const topic=params.get('topic'),choice=params.get('plan')
- if(/^[012]$/.test(topic)&&/^[012]$/.test(choice)){
+ if(/^[012]$/.test(topic)&&/^\d+$/.test(choice)&&servicePlans[topic][choice]){
   form.elements.message.value='Plan: '+servicePlans[topic][choice][0]+'\n'
  }
- if(topic!==null&&services[topic])form.elements.topic.value=services[topic]
+ if(/^[012]$/.test(topic)&&c.form.topics[topic])form.elements.topic.value=c.form.topics[topic].trim()
  all('[data-plan]').forEach(a=>a.onclick=()=>{
   const message=form.elements.message
   message.value='Plan: '+a.dataset.plan+'\n'+message.value.replace(/^Plan: .*\n/,'')
-  form.elements.topic.value=c.form.topics[3]
+  form.elements.topic.value=(c.form.topics[3]||c.form.topics[0]).trim()
  })
  form.onsubmit=async e=>{
   e.preventDefault()
   if(send.disabled)return
   const fields=['name','email','topic','message','privacy']
-  const notes=['Enter your name.','Enter a valid email address.','Choose a service.','Tell us a little about your project.','Please read and acknowledge the Privacy Policy.']
-  for(const [i,key] of fields.entries()){
+  for(const key of fields){
    const el=form.elements[key]
+   if(key==='name'||key==='email'||key==='message')el.value=el.value.trim()
    if(!el.validity.valid||!el.value.trim()||(key==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))){
     el.setAttribute('aria-invalid','true')
     el.focus({preventScroll:true});el.scrollIntoView({block:"center",behavior:reduced.matches?"instant":"smooth"})
-    out.textContent=notes[i]
+    out.textContent=c.form.validation[key]
     return
    }
   }
-  send.disabled=true;out.textContent='Sending…'
+  const data=new FormData(form),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000)
+  send.disabled=true;form.setAttribute('aria-busy','true');out.textContent=c.form.sending
   try{
-   const res=await fetch(form.action,{method:'POST',body:new FormData(form),signal:AbortSignal.timeout(20000)})
-   if(res.status===429){out.textContent='Please wait 30 seconds before sending another request.';return}
+   const res=await fetch(form.action,{method:'POST',body:data,signal:controller.signal,credentials:'same-origin',cache:'no-store'})
+   if(res.status===429){
+    const seconds=Math.max(1,Number(res.headers.get('Retry-After'))||30)
+    out.textContent=c.form.rateLimit.replace('{seconds}',seconds);return
+   }
    if(!res.ok||(await res.json()).ok!==true)throw Error()
    form.reset();out.textContent=c.form.success;out.scrollIntoView({block:"nearest"})
-  }catch{out.textContent=c.form.error+' '+c.email}
-  finally{send.disabled=false}
+  }catch{out.textContent=c.form.error+' '+contactEmail}
+  finally{clearTimeout(timeout);send.disabled=false;form.removeAttribute('aria-busy')}
  }
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{

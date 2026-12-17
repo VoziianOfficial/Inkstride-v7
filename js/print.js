@@ -26,5 +26,5 @@ function ribbon(){
  return `<div class="ticker"><div>${[0,1,2,3].map(i=>`<span aria-hidden="${!!i}">${strip}</span>`).join('')}</div></div>`
 }
 function pageLoader(){
- return `<div class="loader" aria-hidden="true"><div class="loaderBrand"><img class="loaderMark" src="images/loader-emblem.webp" width="640" height="566" alt=""><strong>${esc(c.name)}</strong><span class="loaderLine"></span></div><span class="loaderCaption">Independent marketing studio</span></div>`
+ return `<div class="loader" aria-hidden="true"><div class="loaderBrand"><img class="loaderMark" src="${esc(c.logo)}" width="640" height="566" alt=""><strong>${esc(c.name)}</strong><span class="loaderLine"></span></div><span class="loaderCaption">${esc(c.footer)}</span></div>`
 }

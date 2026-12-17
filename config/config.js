@@ -8,12 +8,12 @@ window.siteConfig = {
   "footer": "Independent digital marketing studio",
   "disclaimer": "We are an independent agency. We are not affiliated with or endorsed by Google or Meta. Trademarks belong to their respective owners. Campaign outcomes vary and cannot be guaranteed.",
   "links": {
-    "About": "index.html#about",
-    "Services": "index.html#services",
-    "Team": "index.html#team",
-    "Reviews": "index.html#reviews",
-    "Pricing": "index.html#pricing",
-    "Contact": "index.html#contact"
+    "About": "#about",
+    "Services": "#services",
+    "Team": "#team",
+    "Reviews": "#reviews",
+    "Pricing": "#pricing",
+    "Contact": "#contact"
   },
   "services": {
     "Google Ads": "google-ads.html",
@@ -40,6 +40,20 @@ window.siteConfig = {
     "button": "Send request",
     "success": "Thank you! We have successfully received your request. Our team will review your information and get back to you shortly.",
     "error": "We couldn’t send your request. Please try again or email us directly.",
+    "sending": "Sending…",
+    "rateLimit": "Please wait {seconds} seconds before sending another request.",
+    "placeholders": {
+      "name": "Full name",
+      "email": "you@company.com",
+      "message": "Your goals, budget and timing"
+    },
+    "validation": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email address.",
+      "topic": "Choose a service.",
+      "message": "Tell us a little about your project.",
+      "privacy": "Please read and acknowledge the privacy policy."
+    },
     "labels": {
       "name": "Your name",
       "email": "Your email",

@@ -31,7 +31,7 @@ function policy(){
  const parts=legal[page],marks=['docs','mail','ads','lens','drive','analytics','search','shop']
  const [key,label,desc]={privacy:['drive','DATA PRIVACY','How we use your brief and how to manage your information.'],terms:['docs','STUDIO TERMS','What to expect when you browse our work or request a proposal.'],cookies:['search','SITE STORAGE','What your browser remembers and how to reset your preferences.']}[page]
  return `<section class="legalCover"><div><h1>${esc(legalTitle)}</h1><p>${desc}</p><small>${esc(c.company)} · ${esc(c.address)}</small></div><div class="folio">${seal(key,label)}<i></i><i></i><i></i></div></section><section class="policy"><div>
- ${parts.map(([q,a],i)=>`<article id="part-${i}"><h2>${q}</h2><p>${a}</p></article>`).join('')}
+ ${parts.map(([q,a],i)=>`<article id="part-${i}"><h2>${esc(q)}</h2><p>${esc(a)}</p></article>`).join('')}
  ${page==='cookies'?'<button class="btn" id="reset">Reset preference</button>':''}<p>Questions? ${email}</p></div>
  <nav class="contents" aria-label="On this page"><h3>In this section</h3>${parts.map(([q],i)=>`<a href="#part-${i}">${printIcon(marks[i])}${q}</a>`).join('')}</nav></section>`
 }

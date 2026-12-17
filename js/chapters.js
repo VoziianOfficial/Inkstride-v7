@@ -30,7 +30,7 @@ function pricing(index){
  const marks=[['lens','shop','ads'],['meta','video','docs'],['analytics','docs','drive']][index]||['ads','meta','analytics']
  const note=index===2?'Sample monthly fees in USD. Cloud usage is billed separately.':index===undefined?'Fees in USD. Ad spend is separate.':'Sample monthly fees in USD. Ad spend is separate.'
  return `<section id="pricing"><h2>Monthly plans</h2><p>${note}</p><div class="plans">${options.map(([name,price,...items],i)=>{
-  const link=index===undefined?c.links.Contact:c.links.Contact.replace('#','?topic='+index+'&plan='+i+'#')
+  const link=index===undefined?contactLink:contactUrl({topic:index,plan:i})
   return `<article><div class="planTop"><h3>${esc(name)}</h3>${printIcon(marks[i])}</div><strong>$${esc(price)}</strong><ul>${items.map(v=>'<li>'+esc(v)+'</li>').join('')}</ul>${btn('Choose '+esc(name),link,'data-plan="'+esc(name)+'"')}</article>`
  }).join('')}</div></section>`
 }
@@ -106,11 +106,12 @@ function siteSearch(){
  function add(name,url,words=''){
   entries.push({name,url,title:clean(name),content:clean(name+' '+words)})
  }
+ const configuredLinks=Object.fromEntries(navEntries.map(([label,url])=>[url.split('#')[1],{label,url}]))
  const map=[
  ['hero','Home','главная'],['about','About us','agency о нас'],['services','Our ad services','услуги'],['wheel','Google Ads campaigns','types форматы'],['compare','Before & after','comparison до после'],['report','Campaign report','metrics revenue отчёт'],['launch','Six weeks. One launch.','timeline процесс'],['team','Meet the team','people команда'],['readers','Who we work with','business клиенты'],['reviews','Client notes','reviews testimonials отзывы'],['growth','More visibility, leads & growth','hook крючок'],['pricing','Monthly plans','pricing price cost budget цены стоимость'],['faq','Good to know','faq questions вопросы'],['contact',c.contactTitle,'contact email form brief заказать контакты связь']]
  map.forEach(([id,label,keys])=>{
   const extra={about:'independent marketing agency search query checkout data analysts buyers',services:services.join(' '),compare:'local bakery birthday cakes brooklyn google ads',growth:'youtube social media',launch:timeline.flat().join(' '),team:team.flat().join(' '),pricing:plans.flat().join(' '),reviews:reviews.flat().join(' '),wheel:formats.flat().join(' '),report:reports[3].names.join(' '),contact:c.contactText,faq:common.flat().join(' ')}
-  add(label,c.home+'#'+id,keys+' '+(extra[id]||''))
+  add(configuredLinks[id]?.label||label,configuredLinks[id]?siteUrl(configuredLinks[id].url):c.home+'#'+id,keys+' '+(extra[id]||''))
  })
  Object.entries(c.services).forEach(([name,url],i)=>{
   add(name,url,['гугл реклама','facebook instagram мета','ga4 tracking аналитика'][i])
@@ -142,7 +143,7 @@ function siteSearch(){
    if(here&&['#report','#pricing','#search','#faq'].includes(e.url)&&['report','pricing','price','prices','faq','search','цены','поиск'].includes(q))return 2
    return here?4:5
   }
-  const results=q?entries.filter(e=>q.split(' ').every(w=>e.content.includes(w))).sort((a,b)=>score(a)-score(b)):entries.filter(e=>[c.links.Services,'#report','#pricing',c.links.Contact].includes(e.url))
+  const results=q?entries.filter(e=>q.split(' ').every(w=>e.content.includes(w))).sort((a,b)=>score(a)-score(b)):entries.filter(e=>[siteUrl(configuredLinks.services?.url||'#services'),'#report','#pricing',siteUrl(contactLink)].includes(e.url))
   list.innerHTML=results.map(({url,name},i)=>`<a role="option" id="hit${i}" href="${esc(url)}">${esc(name)}${arrow}</a>`).join('')
   box.querySelector('small').textContent=results.length?'':'No matches. Try “Google Ads” or “Pricing”.'
   box.hidden=false;input.setAttribute('aria-expanded','true');list.scrollTop=0;active=-1;input.removeAttribute('aria-activedescendant')
