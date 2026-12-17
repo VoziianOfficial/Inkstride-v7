@@ -122,10 +122,16 @@ li:before{content:'';display:inline-block;width:.65em;height:.35em;border:solid;
 li:hover:before{transform:rotate(-45deg) scale(1.3)}
 .plans .btn{margin-top:auto}
 .faq{align-items:start}
-.faq h2{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
-.faq h2>span{min-width:0}
-.faq h2:after{content:'';display:block;flex:none;width:clamp(56px,7vw,104px);height:clamp(64px,8vw,116px);background:url(../images/devices.webp) center/contain no-repeat;rotate:-9deg}
-.faq:hover h2:after{transform:rotate(16deg)}
+.faqIntro{min-width:0}
+.faq h2{white-space:nowrap}
+.faqArt{display:flex;align-items:center;justify-content:space-evenly;gap:clamp(16px,2vw,30px);max-width:480px;margin-top:clamp(18px,2.4vw,36px);padding:10px 12px 12px}
+.faqDevices,.faqNotes{width:44%;max-width:166px;flex:none}
+.faqDevices{display:block;height:auto;rotate:-9deg}
+.faqNotes{position:relative;display:grid;place-items:center;aspect-ratio:1;rotate:9deg}
+.faqNotes>.printIcon:first-child{display:block;width:82%}
+.faqNotes>.printIcon:last-child{position:absolute;width:55%;right:-2%;bottom:-1%;filter:drop-shadow(2px 3px 0 #f2ebdb)}
+.faqIntro:hover .faqDevices{transform:rotate(8deg)}
+.faqIntro:hover .faqNotes{transform:rotate(-8deg)}
 details{border-bottom:2px solid}
 summary{font-size:clamp(19px,1.7vw,26px);padding:20px 0;list-style:none;gap:20px;line-height:1.15}
 summary::-webkit-details-marker{display:none}
@@ -245,8 +251,8 @@ h2{font-size:8.2vw}
 .service .photo img{position:absolute}
 .service h3{margin:0;align-self:end;font-size:5.3vw}
 .service p{font-size:13px}
-.compare br,.faq br{display:none}
-.compare em:after,.faq br+span:before{content:' '}
+.compare br{display:none}
+.compare em:after{content:' '}
 .demo{padding:17px}
 .search{padding:12px;font-size:3.1vw}
 .search .dots b{width:7px;height:7px}
@@ -263,7 +269,7 @@ blockquote{font-size:16px}
 .plans article{padding:24px}
 .plans strong{font-size:34px}
 .plans .btn{padding:13px 18px;font-size:16px}
-.faq h2{white-space:normal}
+.faqArt{max-width:340px;margin-top:18px;padding-block:6px}
 summary{font-size:17px;padding:15px 0}
 #contact h2{font-size:8vw}
 #contact>p{font-size:14px}
@@ -341,7 +347,7 @@ header .btn{padding:9px 18px}
 .photo img{filter:grayscale(.85) sepia(.33) contrast(.96);transition:filter .55s,transform .6s}
 .photo:hover img,.service:hover img,article:hover img{filter:grayscale(.28) sepia(.23)}
 .photo:after{content:'';position:absolute;inset:0;opacity:.1;background:url(../images/grain.webp);mix-blend-mode:multiply;pointer-events:none}
-.star,.product,.faq h2:after,.sticker,.dots,.play,.lens{filter:saturate(.64) sepia(.15)}
+.star,.product,.sticker,.dots,.play,.lens{filter:saturate(.64) sepia(.15)}
 .plans article:nth-child(1),.demo{background:#e2d6be}
 .plans article:nth-child(2){background:#dec2a9}
 .plans article:nth-child(3){background:#d1ceba}
@@ -504,7 +510,7 @@ em{font-family:Headline,serif;color:var(--rust)}
 .plans article:hover .printIcon{transform:scale(1.12) rotate(9deg)}
 .plans strong{font-family:Press;color:#4d2d1f}
 .plans .btn{width:100%}
-.faq h2:after{filter:grayscale(.7) sepia(.5)}
+.faqDevices,.faqNotes{filter:grayscale(.7) sepia(.5)}
 .faq details{border-color:#795c4266}
 .faq details p,.faq details p:hover{animation:none;transform:none;translate:none}
 .faq summary span{flex:1}

@@ -27,7 +27,7 @@ const workAlt=['Magnifier over a yellow sheet','Woman speaking into a blue megap
 const photo=(name,alt='',fast=false)=>`<div class="photo"><img src="images/${name}.webp" alt="${esc(alt)}" decoding="async" ${fast?'loading="eager" fetchpriority="high"':'loading="lazy"'}></div>`
 const ticker=ribbon()
 const controls=`<div class="controls"><button aria-label="Previous slide">${arrow}</button><button aria-label="Next slide">${arrow}</button></div>`
-const faq=items=>`<section id="faq" class="faq split"><h2><span>Good to <br>know</span></h2><div>${items.map(([q,a],j)=>`<details><summary>${printIcon(['lens','drive','mail','docs'][j])}<span>${q}</span><i></i></summary><p>${a}</p></details>`).join('')}</div></section>`
+const faq=items=>`<section id="faq" class="faq split"><div class="faqIntro"><h2>Good to know</h2><div class="faqArt" aria-hidden="true"><img class="faqDevices" src="images/devices.webp" width="180" height="180" alt="" loading="lazy" decoding="async"><span class="faqNotes">${printIcon('docs')}${printIcon('lens')}</span></div></div><div>${items.map(([q,a],j)=>`<details><summary>${printIcon(['lens','drive','mail','docs'][j])}<span>${q}</span><i></i></summary><p>${a}</p></details>`).join('')}</div></section>`
 const common=[['How much should we spend on ads?','Start with your target cost per sale and the number of sales you need. We use both to propose a test budget before you commit. Media spend is paid directly to the platforms.'],['Who owns our ad accounts?','You keep ownership and billing access. We request only the permissions needed to run your campaigns.'],['What happens after we get in touch?','We review your goals, ask for any missing details and send a scope with deliverables, timing and fees. Nothing launches without your approval.']]
 const team=[['Mina Park','Creative director'],['Theo Bell','Google Ads lead'],['Ada Ellis','Meta strategist'],['Noah West','Analytics lead']]
 const reviews=[['We thought we needed more traffic. The search report showed that half our clicks were for repairs, a service we don’t offer. That changed our whole brief.','Lena Ford','Furniture retail'],['Our best ad was a ten-second clip of the bag fitting under an airplane seat. The team found that idea in our customer emails.','Jon Reid','Travel goods'],['For the first time, our Monday meeting starts with orders and margins. We can finally explain why we moved budget from one channel to another.','Maya Chan','Homeware']]
@@ -152,20 +152,47 @@ if(home){
  all('.slider').forEach(slider=>{
   const track=slider.querySelector('.track'),buttons=slider.querySelectorAll('button')
   const viewport=document.createElement('div');viewport.style.overflow='hidden';track.before(viewport);viewport.append(track)
-  let busy=false,x,y
+  const delay=slider.id==='reviews'?7000:4000
+  let busy=false,visible=false,hovered=false,dragging=false,timer=0,x,y
+  function schedule(){
+   clearTimeout(timer)
+   if(visible&&!busy&&!hovered&&!dragging&&!slider.contains(document.activeElement)&&!document.hidden&&!menu.open&&!reduced.matches){
+    timer=setTimeout(()=>move(true),delay)
+   }
+  }
   function move(next){
    if(busy)return
+   clearTimeout(timer)
    busy=true
    const step=track.children[1].offsetLeft-track.children[0].offsetLeft
    if(!next)track.prepend(track.lastElementChild)
    const shift='translateX(-'+step+'px)'
    const animation=track.animate([{transform:next?'none':shift,opacity:1},{opacity:.64,offset:.46},{transform:next?shift:'none',opacity:1}],{duration:reduced.matches?0:490,easing:'cubic-bezier(.2,.7,.25,1)'})
-   animation.onfinish=()=>{if(next)track.append(track.firstElementChild);busy=false}
+   animation.onfinish=()=>{if(next)track.append(track.firstElementChild);busy=false;schedule()}
   }
   buttons.forEach((b,i)=>b.onclick=()=>move(i))
-  track.onpointerdown=e=>{x=e.clientX;y=e.clientY;track.setPointerCapture(e.pointerId)}
-  track.onpointerup=e=>{if(Math.abs(e.clientX-x)>Math.max(32,Math.abs(e.clientY-y)))move(e.clientX<x)}
+  track.onpointerdown=e=>{
+   if(e.button!==0||busy)return
+   x=e.clientX;y=e.clientY;dragging=true;schedule();track.setPointerCapture(e.pointerId)
+  }
+  track.onpointerup=e=>{
+   if(!dragging)return
+   dragging=false
+   if(Math.abs(e.clientX-x)>Math.max(32,Math.abs(e.clientY-y)))move(e.clientX<x)
+   else schedule()
+  }
+  track.onlostpointercapture=track.onpointercancel=()=>{dragging=false;schedule()}
   track.ondragstart=()=>false
+  slider.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule()}})
+  slider.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule()}})
+  slider.addEventListener('focusin',schedule)
+  slider.addEventListener('focusout',()=>queueMicrotask(schedule))
+  new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting&&entry.intersectionRatio>=.25;schedule()
+  },{threshold:.25}).observe(slider)
+  document.addEventListener('visibilitychange',schedule)
+  reduced.addEventListener('change',schedule)
+  new MutationObserver(schedule).observe(menu,{attributes:true,attributeFilter:['open']})
  })
  const form=$('form'),out=$('output'),send=$('form button')
  form.oninput=e=>{e.target.removeAttribute('aria-invalid');if(!send.disabled)out.textContent=''}
