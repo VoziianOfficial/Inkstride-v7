@@ -79,7 +79,7 @@ document.body.innerHTML=`
 <main>${home?mainPage():legalTitle?policy():servicePage(idx)}</main>
 <footer><div>${logo}<p>${esc(c.footer)}</p>${email}<p>${esc(c.address)}</p></div><nav><h3>Studio</h3>${links(navLinks)}</nav><nav><h3>Services</h3>${links(c.services)}</nav><nav><h3>Legal</h3>${links(c.legal)}</nav><a href="#top" class="backTop" aria-label="Back to top">${seal('ads','BACK TO TOP')}</a>
 <small>© ${new Date().getFullYear()} ${esc(c.company)}. ${esc(c.disclaimer)}<br>Icon by <a href="https://www.flaticon.com/free-icon/responsive_1055687">Freepik</a> on Flaticon.</small></footer>
-<aside hidden><a href="${esc(c.legal['Cookie Policy'])}">Cookie policy</a><button>Got it</button></aside>${pageTurn()}`
+<aside hidden><a href="${esc(c.legal['Cookie Policy'])}">Cookie policy</a><button>Got it</button></aside>${pageLoader()}`
 if(legalTitle)followChapter()
 const menu=$('#menu'),burger=$('.burger')
 burger.onclick=()=>{menu.showModal();menu.scrollTop=0;burger.setAttribute('aria-expanded','true')}
@@ -121,15 +121,15 @@ all('.faq details').forEach(details=>{
 })
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(!a||a.protocol==='mailto:'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.origin!==location.origin||a.pathname===location.pathname||reduced.matches)return
+ if(!a||a.protocol==='mailto:'||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download')||a.origin!==location.origin||a.pathname===location.pathname||reduced.matches)return
  e.preventDefault()
  const curtain=$('.loader')
  if(curtain.classList.contains('go'))return
  curtain.classList.add('go')
- const turn=curtain.querySelector('.sheet').animate([{transform:'translate3d(0,65vh,0) rotate(9deg)'},{transform:'rotate(-3deg)',offset:.52},{transform:'rotate(0)'}],{duration:280,easing:'cubic-bezier(.15,.7,.2,1)',fill:'forwards'})
- turn.finished.then(()=>location.assign(a.href))
+ const reveal=curtain.animate([{opacity:0},{opacity:1,offset:.35},{opacity:1}],{duration:420,easing:'ease-out',fill:'forwards'})
+ reveal.finished.then(()=>location.assign(a.href),()=>{})
 })
-window.addEventListener('pageshow',()=>{$('.loader').classList.remove('go');$('.sheet').getAnimations().forEach(a=>a.cancel())})
+window.addEventListener('pageshow',()=>{const curtain=$('.loader');curtain.classList.remove('go');curtain.getAnimations({subtree:true}).forEach(a=>a.cancel())})
 const notice=$('aside')
 try{notice.hidden=!!localStorage.getItem(c.noticeKey)}catch{notice.hidden=false}
 $('aside button').onclick=()=>{notice.hidden=true;try{localStorage.setItem(c.noticeKey,'accepted')}catch{}}

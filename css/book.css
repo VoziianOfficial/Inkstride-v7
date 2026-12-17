@@ -27,13 +27,22 @@ body section :is(h1,h2,h3):hover{color:var(--red);transform:none}
 section p:hover,footer p:hover,figcaption:hover{transform:translateY(-2px);color:var(--red)}
 body mark:hover{background:#e2af6f}
 body .ticker span{font-size:clamp(19px,1.85vw,30px)}
-body .go .sheet{animation:none}
-body .go .printIcon{animation:inkIn .15s both}
-body .go .printIcon:nth-child(2){animation-delay:.05s}
-body .go .printIcon:last-child{animation-delay:.1s}
-body .loader{background:#32241ad9}
-body .sheet{background:var(--paper);will-change:transform}
-body .sheet strong{font-family:Headline}
+.loader{background:var(--white) url(../images/grain.webp);background-blend-mode:soft-light;opacity:0;overflow:hidden;padding:32px}
+.loader.go{opacity:1;pointer-events:all}
+.loader:before,.loader:after{content:'';position:absolute;inset:clamp(20px,3vw,44px) clamp(20px,4vw,64px) auto;border-top:1px solid #89776066;pointer-events:none}
+.loader:after{inset:auto clamp(20px,4vw,64px) clamp(20px,3vw,44px)}
+.loaderBrand{display:grid;justify-items:center;gap:8px;width:100%;max-width:480px;text-align:center;transform:translateY(-12px)}
+.loaderMark{display:block;width:clamp(220px,27vw,320px);max-width:100%;height:auto;aspect-ratio:640/566}
+body .loaderBrand strong{font:italic 700 clamp(38px,4.5vw,52px)/1.05 Fraunces,serif;letter-spacing:-.06em;color:var(--deep);overflow-wrap:anywhere;max-width:100%}
+.loaderLine{display:block;width:88px;height:2px;margin-top:12px;background:var(--red);transform-origin:left}
+.loaderCaption{position:absolute;bottom:clamp(42px,6vw,76px);max-width:calc(100% - 48px);font:11px/1.5 Lora,serif;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:#795d47}
+.go .loaderBrand{animation:loaderReveal .42s cubic-bezier(.2,.7,.25,1) both}
+.go .loaderLine{animation:loaderTrace .42s cubic-bezier(.2,.6,.3,1) both}
+.go .loaderCaption{animation:loaderCaption .25s .08s both}
+@keyframes loaderReveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(-12px)}}
+@keyframes loaderTrace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes loaderCaption{from{opacity:0}to{opacity:1}}
+@media(max-height:500px){.loaderBrand{gap:10px}.loaderMark{width:min(25vh,120px)}body .loaderBrand strong{font-size:34px}.loaderCaption{bottom:32px;font-size:10px}}
 body .hero .lead p{font-size:1.04em}
 body :is(.service p,.letter p,footer small){line-height:1.55}
 body .letter h2{font-size:clamp(38px,4.35vw,68px)}

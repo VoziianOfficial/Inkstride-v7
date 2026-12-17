@@ -25,6 +25,6 @@ function ribbon(){
  const strip=channels.map(([k,n])=>printIcon(k)+n).join('')
  return `<div class="ticker"><div>${[0,1,2,3].map(i=>`<span aria-hidden="${!!i}">${strip}</span>`).join('')}</div></div>`
 }
-function pageTurn(){
- return `<div class="loader" aria-hidden="true"><div class="sheet"><strong>${esc(c.name)}</strong><span>${printIcon('ads')}${printIcon('search')}${printIcon('analytics')}</span><i></i><i></i><i></i></div></div>`
+function pageLoader(){
+ return `<div class="loader" aria-hidden="true"><div class="loaderBrand"><img class="loaderMark" src="images/loader-emblem.webp" width="640" height="566" alt=""><strong>${esc(c.name)}</strong><span class="loaderLine"></span></div><span class="loaderCaption">Independent marketing studio</span></div>`
 }

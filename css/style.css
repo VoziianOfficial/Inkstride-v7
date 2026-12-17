@@ -172,9 +172,7 @@ aside button{font-size:13px;padding:7px 13px}
 .policy{padding-inline:12%}
 .policy h2{font-size:clamp(23px,2.6vw,42px);margin-top:1.4em}
 .policy p{max-width:85ch}
-.loader{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:var(--yellow);transform:translateY(101%);transition:transform .32s ease;z-index:30}
-.loader.go{transform:none}
-.loader .dots{transform:scale(2.5)}
+.loader{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bounce{30%{transform:translateY(-7px)}60%{transform:none}}
 @keyframes float{50%{translate:0 -10%;rotate:5deg}}
@@ -548,18 +546,6 @@ footer small{border-top:4px double var(--rule);margin-top:24px}
 footer h3{font-size:23px}
 .backTop{display:grid;place-items:start center;padding-top:15px}
 .backTop .seal{width:min(10vw,145px)}
-.loader{background:#332217a6;transform:none;transition:none;opacity:0}
-.loader.go{opacity:1;pointer-events:all;animation:inkIn .17s ease}
-.sheet{width:min(72vw,330px);background:#f7ecd5 url(../images/grain.webp);background-blend-mode:soft-light;padding:24px;display:grid;gap:12px;box-shadow:-7px 6px #cbba9e,-12px 10px #f4e3c9;transform-origin:center}
-.sheet strong{font:clamp(28px,5vw,57px)/1.2 Headline;letter-spacing:-.07em;border-block:4px double var(--deep);text-align:center;overflow-wrap:anywhere}
-.sheet span{display:flex;justify-content:space-evenly;padding:8px 0}
-.sheet i{height:6px;border-block:1px solid var(--deep)}
-.sheet i:last-child{width:65%}
-.go .sheet{animation:printPage .74s cubic-bezier(.2,.8,.25,1) both}
-.go .printIcon{animation:inkIn .24s .13s both}
-.go .printIcon:nth-child(2){animation-delay:.21s}
-.go .printIcon:last-child{animation-delay:.29s}
-@keyframes printPage{0%{transform:translateY(70vh) rotate(25deg) scale(.5)}35%,72%{transform:rotate(-5deg)}100%{transform:perspective(800px) rotateY(-76deg) translateX(-82vw) scale(2)}}
 @keyframes inkIn{from{opacity:0;scale:.85}to{opacity:1;scale:1}}
 @media(max-width:1100px){
 .serviceGrid>p{display:block;padding:0}
