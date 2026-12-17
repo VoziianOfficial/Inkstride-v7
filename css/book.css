@@ -133,7 +133,7 @@ body :is(.chapterHead,.cover,.spread,.legalCover){display:flex;justify-content:s
 .cover p,.spread p,.legalCover p{font-size:1.13em;max-width:39ch}
 .cover p:first-letter,.policy article p:first-letter{font:italic 700 1.65em/.85 Fraunces;color:var(--red)}
 .coverPhoto{width:48%;position:relative;padding:8px;border-block:5px double var(--deep)}
-.coverPhoto .photo{aspect-ratio:1.28;border-radius:48% 48% 0 0}
+.coverPhoto .photo{aspect-ratio:1.28;border-radius:0}
 .coverPhoto img,.prints img{filter:saturate(.76) sepia(.12)}
 .coverPhoto .seal{position:absolute;background:var(--paper);border-radius:50%;width:26%;bottom:6%;left:-10%;box-shadow:3px 4px #624330}
 .coverPhoto:hover{transform:translateY(-5px)}
