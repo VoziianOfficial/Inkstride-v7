@@ -122,7 +122,9 @@ li:before{content:'';display:inline-block;width:.65em;height:.35em;border:solid;
 li:hover:before{transform:rotate(-45deg) scale(1.3)}
 .plans .btn{margin-top:auto}
 .faq{align-items:start}
-.faq h2:after{content:'';display:block;width:1.7em;height:1.5em;margin-top:.4em;background:url(../images/devices.webp) center/contain no-repeat;rotate:-9deg}
+.faq h2{display:flex;align-items:center;gap:clamp(16px,2vw,28px)}
+.faq h2>span{min-width:0}
+.faq h2:after{content:'';display:block;flex:none;width:clamp(56px,7vw,104px);height:clamp(64px,8vw,116px);background:url(../images/devices.webp) center/contain no-repeat;rotate:-9deg}
 .faq:hover h2:after{transform:rotate(16deg)}
 details{border-bottom:2px solid}
 summary{font-size:clamp(19px,1.7vw,26px);padding:20px 0;list-style:none;gap:20px;line-height:1.15}
@@ -261,7 +263,6 @@ blockquote{font-size:16px}
 .plans article{padding:24px}
 .plans strong{font-size:34px}
 .plans .btn{padding:13px 18px;font-size:16px}
-.faq h2:after{display:none}
 .faq h2{white-space:normal}
 summary{font-size:17px;padding:15px 0}
 #contact h2{font-size:8vw}
@@ -490,7 +491,7 @@ em{font-family:Headline,serif;color:var(--rust)}
 .toggle button[aria-pressed=true]{color:var(--white);background:var(--brown);box-shadow:2px 3px var(--deep)}
 .toggle button:hover{transform:translateY(-2px)}
 #reviews:before{display:none}
-#reviews>.postage,#reviews>.seal{position:absolute;width:min(10vw,145px);top:35%;left:5%}
+#reviews>.postage,#reviews>.seal{position:absolute;width:min(10vw,145px);top:28%;left:5%}
 #reviews>.seal{left:auto;right:5%}
 #reviews blockquote{font:clamp(23px,2.3vw,36px)/1.27 Script;margin:1em auto;max-width:35ch}
 #reviews article h3{border-top:3px double var(--rule);padding-top:14px;display:table;margin:auto auto 6px}
@@ -503,12 +504,13 @@ em{font-family:Headline,serif;color:var(--rust)}
 .plans article:hover .printIcon{transform:scale(1.12) rotate(9deg)}
 .plans strong{font-family:Press;color:#4d2d1f}
 .plans .btn{width:100%}
-.faq h2:after{width:1.35em;filter:grayscale(.7) sepia(.5)}
+.faq h2:after{filter:grayscale(.7) sepia(.5)}
 .faq details{border-color:#795c4266}
+.faq details p,.faq details p:hover{animation:none;transform:none;translate:none}
 .faq summary span{flex:1}
 .faq summary .printIcon{width:29px}
 .faq summary i{border-radius:50%;border:1px solid var(--rule);background:#edddbf}
-.faq details[open] summary{color:var(--rust)}
+.faq summary[aria-expanded=true]{color:var(--rust)}
 .faq details[open] p{padding-left:49px}
 #contact{background:#ede2cb}
 #contact .letter h2{font-family:Headline;letter-spacing:-.05em}

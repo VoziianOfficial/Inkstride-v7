@@ -27,7 +27,7 @@ const workAlt=['Magnifier over a yellow sheet','Woman speaking into a blue megap
 const photo=(name,alt='',fast=false)=>`<div class="photo"><img src="images/${name}.webp" alt="${esc(alt)}" decoding="async" ${fast?'loading="eager" fetchpriority="high"':'loading="lazy"'}></div>`
 const ticker=ribbon()
 const controls=`<div class="controls"><button aria-label="Previous slide">${arrow}</button><button aria-label="Next slide">${arrow}</button></div>`
-const faq=items=>`<section id="faq" class="faq split"><h2>Good to <br>know</h2><div>${items.map(([q,a],j)=>`<details><summary>${printIcon(['lens','drive','mail','docs'][j])}<span>${q}</span><i></i></summary><p>${a}</p></details>`).join('')}</div></section>`
+const faq=items=>`<section id="faq" class="faq split"><h2><span>Good to <br>know</span></h2><div>${items.map(([q,a],j)=>`<details><summary>${printIcon(['lens','drive','mail','docs'][j])}<span>${q}</span><i></i></summary><p>${a}</p></details>`).join('')}</div></section>`
 const common=[['How much should we spend on ads?','Start with your target cost per sale and the number of sales you need. We use both to propose a test budget before you commit. Media spend is paid directly to the platforms.'],['Who owns our ad accounts?','You keep ownership and billing access. We request only the permissions needed to run your campaigns.'],['What happens after we get in touch?','We review your goals, ask for any missing details and send a scope with deliverables, timing and fees. Nothing launches without your approval.']]
 const team=[['Mina Park','Creative director'],['Theo Bell','Google Ads lead'],['Ada Ellis','Meta strategist'],['Noah West','Analytics lead']]
 const reviews=[['We thought we needed more traffic. The search report showed that half our clicks were for repairs, a service we don’t offer. That changed our whole brief.','Lena Ford','Furniture retail'],['Our best ad was a ten-second clip of the bag fitting under an airplane seat. The team found that idea in our customer emails.','Jon Reid','Travel goods'],['For the first time, our Monday meeting starts with orders and margins. We can finally explain why we moved budget from one channel to another.','Maya Chan','Homeware']]
@@ -87,6 +87,38 @@ matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)').addEventLi
 menu.onclose=()=>burger.setAttribute('aria-expanded','false')
 menu.onclick=e=>{if(e.target.closest('button,a')) menu.close()}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+all('.faq details').forEach(details=>{
+ const summary=details.querySelector('summary')
+ let expanded=details.open,animation=null
+ summary.setAttribute('aria-expanded',expanded)
+ function settle(){
+  animation?.cancel();animation=null
+  details.open=expanded
+  details.style.height='';details.style.overflow=''
+ }
+ summary.addEventListener('click',event=>{
+  event.preventDefault()
+  expanded=!expanded
+  summary.setAttribute('aria-expanded',expanded)
+  const start=details.getBoundingClientRect().height
+  animation?.cancel();animation=null
+  if(reduced.matches){settle();return}
+  // Measure the natural end height before revealing content, within one frame.
+  details.style.height='auto';details.open=expanded
+  const end=details.getBoundingClientRect().height
+  details.open=true
+  details.style.height=start+'px';details.style.overflow='hidden'
+  const next=details.animate([{height:start+'px'},{height:end+'px'}],{duration:340,easing:'cubic-bezier(.22,.65,.25,1)',fill:'both'})
+  animation=next
+  next.onfinish=()=>{if(animation===next)settle()}
+ })
+ details.addEventListener('toggle',()=>{
+  if(animation)return
+  expanded=details.open
+  summary.setAttribute('aria-expanded',expanded)
+ })
+ reduced.addEventListener('change',()=>{if(reduced.matches&&animation)settle()})
+})
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(!a||a.protocol==='mailto:'||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.origin!==location.origin||a.pathname===location.pathname||reduced.matches)return
@@ -254,6 +286,7 @@ function setType(){
   }
  },{rootMargin:'0px 0px -2% 0px'})
  function prepare(h){
+  if(h.matches('.faq p'))return
   const walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),positions=[]
   while(walker.nextNode()){
    const node=walker.currentNode

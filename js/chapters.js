@@ -14,7 +14,7 @@ const formats=[
  ['App','drive','Encourage installs and in-app actions.','A language app can optimise for learners who finish a first lesson.']
 ]
 function launch(){
- return `<section id="launch" class="launch"><div class="chapterHead"><h2>Six weeks.<br><em>One launch.</em></h2><p>From the first brief to live Google and Meta ads. Open a week to see what we’ll deliver.</p></div><div class="spines">${timeline.map(([name,icon,title,copy,result],i)=>`<button class="volume" aria-expanded="${i===0}" aria-label="Week ${i+1}, ${name}" aria-controls="week${i}"><img loading="lazy" decoding="async" width="404" height="404" class="weekPhoto" src="images/week${i}.webp" alt=""><span class="number">0${i+1}</span><i class="cross"></i><b>${name}</b><span id="week${i}" class="inside">${printIcon(icon)}<strong>${title}</strong><span>${copy}</span><small>${result}</small></span></button>`).join('')}</div></section>`
+ return `<section id="launch" class="launch"><div class="chapterHead"><h2>Six weeks.<br><em>One launch.</em></h2><p>From the first brief to live Google and Meta ads. Open a week to see what we’ll deliver.</p></div><div class="spines">${timeline.map(([name,icon,title,copy,result],i)=>`<button class="volume" aria-expanded="${i===0}" aria-label="Week ${i+1}, ${name}" aria-controls="week${i}"><img loading="lazy" decoding="async" width="404" height="404" class="weekThumb" src="images/week${i}.webp" alt=""><span class="number">0${i+1}</span><i class="cross"></i><b>${name}</b><span id="week${i}" class="weekPanel"><span class="weekBody"><span class="inside">${printIcon(icon)}<strong>${title}</strong><span>${copy}</span><small>${result}</small></span><img loading="lazy" decoding="async" width="404" height="404" class="weekPhoto" src="images/week${i}.webp" alt=""></span></span></button>`).join('')}</div></section>`
 }
 function readers(){
  const list=[['Bakery owner','Local search','Bring in cake orders before the morning rush.'],['Jewellery maker','Shopping ads','Show each piece with the right price and finish.'],['Consultant','Lead tracking','Find which enquiries turn into booked meetings.'],['Café manager','Google Maps','Help visitors find the entrance and opening hours.']]
@@ -73,9 +73,6 @@ function chapters(){
  volumes.forEach(button=>{
   button.onclick=()=>openWeek(button)
   button.onfocus=()=>{if(button.matches(':focus-visible'))openWeek(button)}
-  button.onpointerenter=event=>{
-   if(event.pointerType==='mouse'&&matchMedia('(hover:hover)').matches)openWeek(button)
-  }
  })
  expand('.formats button',i=>{
   $('.dial').style.setProperty('--turn',-72*i+'deg')
