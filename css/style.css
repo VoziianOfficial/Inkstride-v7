@@ -333,7 +333,7 @@ header .btn{padding:9px 18px}
 .rider:hover>g{transform:scale(1.09) rotate(-7deg)}
 .lead{position:absolute;bottom:8%;left:5%;font-size:clamp(14px,1.25vw,19px)}
 .lead p{border-top:3px double;padding-top:12px;margin:0 0 16px}
-.pause{position:absolute;bottom:8%;right:5%;width:44px;height:44px;border-radius:50%;border:1px solid;display:grid;place-items:center}
+.pause{position:absolute;bottom:8%;right:5%;width:44px;height:44px;border-radius:50%;border:1px solid;display:none;place-items:center}
 .pause:before{content:'';width:6px;height:15px;border-inline:4px solid}
 .pause[aria-pressed=true]:before{width:0;height:0;border:8px solid transparent;border-left:13px solid;border-right:0;margin-left:4px}
 .pause:hover{transform:scale(1.1);background:var(--yellow)}

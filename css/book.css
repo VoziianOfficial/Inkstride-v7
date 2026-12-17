@@ -511,23 +511,23 @@ body .submit input[aria-invalid=true]{outline:2px solid var(--red)}
 #menu .close,header .burger{box-shadow:2px 3px #442e1c;background:#e6d3ad;flex:none}
 #menu .close{background:var(--red);color:var(--paper);border-color:#42291b}
 #menu .close:hover{rotate:9deg}
-#menu .menuBody{display:grid;grid-template-columns:65% 35%;align-items:center}
-#menu .menuBody nav{display:grid;font:700 clamp(32px,min(10vw,7.2dvh),80px)/1.04 Fraunces;letter-spacing:-.05em}
-#menu .menuBody a{font-size:inherit;display:block;padding:.14em 0;animation:menuLine .33s var(--delay) both;overflow-wrap:anywhere}
+#menu .menuBody{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+#menu .menuBody nav{display:grid;justify-self:center;width:66%;text-align:center;font:700 clamp(32px,min(10vw,7.2dvh),80px)/1.04 Fraunces;letter-spacing:-.05em}
+#menu .menuBody a{font-size:inherit;display:grid;place-items:center;min-height:44px;width:100%;padding:.14em 0;animation:menuLine .33s var(--delay) both;overflow-wrap:anywhere}
 #menu .menuBody a:nth-child(even){font-style:italic;color:var(--red)}
-#menu .menuBody a:is(:hover,:focus-visible){color:var(--teal);transform:translateX(7px)}
+#menu .menuBody a:is(:hover,:focus-visible){color:var(--teal);transform:translateY(-2px)}
 #menu .menuBody a:after{height:2px}
-.menuPins{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;align-self:stretch}
-.menuPins img{width:min(28vw,19dvh,220px);height:auto;filter:sepia(.2) saturate(.8) drop-shadow(2px 5px 2px #4d341e38);animation:turnLetter 4.7s ease-in-out infinite}
-.menuPins img+img{animation:floatPin 3.8s ease-in-out infinite;width:min(26vw,17dvh,186px)}
-.menuPins img:hover{scale:1.07}
-#menu .menuEnd{border-top:5px double var(--deep);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
-#menu .menuEnd nav{display:flex;flex-wrap:wrap;gap:6px clamp(12px,3.6vw,32px);font:700 clamp(15px,3.7vw,22px)/1.35 Fraunces;letter-spacing:-.03em}
+.menuPins{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));align-items:center;justify-items:start;padding-block:12px;pointer-events:none}
+.menuPins img{--pin-tilt:-8deg;display:block;width:clamp(40px,min(14vw,11dvh),112px);height:auto;aspect-ratio:1;object-fit:contain;filter:sepia(.2) saturate(.8) drop-shadow(2px 5px 2px #4d341e38);animation:menuBadgeFloat 4.7s ease-in-out infinite}
+.menuPins img:nth-child(even){--pin-tilt:8deg;justify-self:end;animation-delay:-1.6s}
+.menuPins img:nth-child(n+3){animation-duration:5.4s;animation-delay:-2.4s}
+.menuPins img:nth-child(n+5){animation-duration:4.2s;animation-delay:-.8s}
+#menu .menuEnd{border-top:5px double var(--deep);padding-top:14px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;text-align:center}
+#menu .menuEnd nav{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:6px clamp(12px,3.6vw,32px);font:700 clamp(15px,3.7vw,22px)/1.35 Fraunces;letter-spacing:-.03em}
 #menu .menuEnd .email{font:italic 700 clamp(17px,4vw,25px) Fraunces;color:var(--red)}
 @keyframes menuPress{from{opacity:.6;translate:0 -8px}}
-@keyframes menuLine{from{opacity:0;translate:-15px 0}to{opacity:1;translate:0 0}}
-@keyframes turnLetter{0%,100%{transform:perspective(520px) rotateY(-19deg) rotate(-12deg)}50%{transform:perspective(520px) rotateY(18deg) rotate(8deg) translateY(-5%)}}
-@keyframes floatPin{0%,100%{transform:rotate(12deg) translateY(-6%)}55%{transform:rotate(-8deg) translateY(6%)}}
+@keyframes menuLine{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes menuBadgeFloat{0%,100%{transform:translateY(-3%) rotate(var(--pin-tilt))}50%{transform:translateY(4%) rotate(calc(var(--pin-tilt) + 5deg))}}
 html:has(#menu[open]) :is(main,header,footer) *{animation-play-state:paused!important}
 @media(pointer:coarse) and (min-width:1101px){
 header nav{display:none}
@@ -538,10 +538,9 @@ header .burger{display:flex;align-items:center;justify-content:center;flex-direc
 #menu{padding:10px 5vw}
 #menu[open]{gap:9px}
 #menu .row{padding:0 0 8px}
-#menu .menuBody{grid-template-columns:72% 28%}
-#menu .menuBody nav{grid-template-columns:1fr 1fr;font-size:clamp(23px,min(5vw,9dvh),46px)}
-.menuPins{flex-direction:row;align-items:center}
-.menuPins img,.menuPins img+img{width:12vw;max-width:23dvh}
+#menu .menuBody nav{grid-template-columns:1fr 1fr;column-gap:12px;font-size:clamp(23px,min(5vw,9dvh),46px)}
+.menuPins{padding-block:0}
+.menuPins img{width:min(11vw,16dvh,90px)}
 #menu .menuEnd{padding-top:8px;gap:6px}
 #menu .menuEnd nav,#menu .menuEnd .email{font-size:16px}
 }

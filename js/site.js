@@ -16,7 +16,7 @@ const platformArt=[
 '<svg class="product" viewBox="0 0 80 80" aria-hidden="true"><rect x="5" y="5" width="70" height="70" rx="20" fill="#ec206d"/><path stroke="white" stroke-width="5" d="M6 28H74M19 5L33 27M44 5L58 27"/><path d="M33 39Q30 37 30 42V61Q30 66 34 64L54 53Q57 51 54 49Z" fill="white"/></svg>',
 '<svg class="product bars" viewBox="0 0 80 80" aria-hidden="true"><rect x="54" y="3" width="22" height="74" rx="11" fill="#f9ab00"/><rect x="29" y="28" width="22" height="49" rx="11" fill="#e37400"/><circle cx="15" cy="66" r="11" fill="#e37400"/></svg>'
 ]
-const menuArt='<div class="menuPins" aria-hidden="true"><img src="images/menu0.webp" decoding="async" width="390" height="390" alt=""><img src="images/menu1.webp" decoding="async" width="390" height="390" alt=""></div>'
+const menuArt=`<div class="menuPins" aria-hidden="true">${['menu0','menu1','menu-ads','menu-youtube','menu-analytics','menu-gmail'].map(name=>`<img src="images/${name}.webp" decoding="async" width="390" height="390" alt="">`).join('')}</div>`
 const services=Object.keys(c.services)
 const serviceInfo=[
 ['Meet people already searching for what you sell.','Search & Shopping','We map buying phrases to the right pages, write ads around specific offers and check that each sale or enquiry is counted once.', ['Query research|We separate product names from discovery searches and exclude unrelated phrases before launch.','Campaign build|We group ads by buying intent, set a daily budget and check product feeds for Shopping.','Spend review|Each week we compare search terms with sales and shift spend toward profitable categories.'],['Do I need a product feed?','Only for Shopping. A service business can start with Search ads and a focused landing page.']],
