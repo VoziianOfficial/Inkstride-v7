@@ -103,7 +103,6 @@ all('.faq details').forEach(details=>{
   const start=details.getBoundingClientRect().height
   animation?.cancel();animation=null
   if(reduced.matches){settle();return}
-  // Measure the natural end height before revealing content, within one frame.
   details.style.height='auto';details.open=expanded
   const end=details.getBoundingClientRect().height
   details.open=true

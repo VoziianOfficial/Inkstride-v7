@@ -63,7 +63,6 @@ body :is(.chapterHead,.cover,.spread,.legalCover){display:flex;justify-content:s
 .volume[aria-expanded=false] .number{translate:0 40px}
 .volume b{position:absolute;bottom:var(--p);left:var(--p);writing-mode:vertical-rl;rotate:180deg;font:700 clamp(19px,1.7vw,27px) Fraunces;transition:opacity .16s,visibility .16s}
 .volume[aria-expanded=true] b{opacity:0;visibility:hidden}
-/* Keep the expanded content at its final width while its cover moves. */
 .weekPanel{position:absolute;top:calc(var(--p) + clamp(29px,3vw,48px) + 1.25em);bottom:var(--p);left:var(--p);width:calc((100cqw - 5 * var(--g) - 12 * var(--p) - 12px) / 2);opacity:0;visibility:hidden;translate:12px 0;transition:opacity .16s,translate .42s var(--week-ease),visibility 0s .16s}
 .volume[aria-expanded=true] .weekPanel{opacity:1;visibility:visible;translate:0 0;transition-delay:.12s,0s,0s}
 .weekBody{display:flex;flex-direction:column;min-height:0;height:100%}
@@ -561,6 +560,8 @@ header .burger{display:flex;align-items:center;justify-content:center;flex-direc
 #contact form{box-shadow:3px 4px #c5b194,4px 5px #9f8363}
 #contact .letter h2{font-size:9vw}
 #contact .letter p{font-size:15px}
+#pricing .plans article{align-items:center;text-align:center}
+#pricing .planTop{flex-direction:column-reverse;justify-content:center;gap:10px}
 .plans .btn{justify-content:center}
 }
 @media(max-width:370px){
